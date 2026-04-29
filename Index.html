@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Bhoomzzz ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --romantic-pink: #fce4ec;
+            --deep-rose: #e91e63;
+            --gold: #d4af37;
+            --text-grey: #4a4a4a;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--romantic-pink);
+            /* Soft gradient for a more premium look */
+            background: linear-gradient(135deg, #fdf6f0 0%, #fce4ec 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: var(--text-grey);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+            padding: 30px;
+            max-width: 550px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .active { display: block; }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--deep-rose);
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .highlight {
+            color: var(--deep-rose);
+            font-weight: 500;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 1rem;
+            cursor: pointer;
+            background-color: var(--deep-rose);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+
+        button:hover {
+            background-color: #c2185b;
+            transform: scale(1.05);
+        }
+
+        /* The Runaway Button */
+        #noBtn {
+            position: fixed;
+            background-color: #999;
+            box-shadow: none;
+        }
+
+        #yesBtn {
+            background-color: #2ecc71;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .emoji {
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="page active">
+        <h1>Hi Bhoomzzz...</h1>
+        <p>I hope you're doing well. <span class="emoji">✨</span></p>
+        <button onclick="nextPage('page2')">Continue</button>
+    </div>
+
+    <div id="page2" class="page">
+        <p>I have something very important to tell you. <br><span class="highlight">Please read carefully.</span></p>
+        <button onclick="nextPage('page3')">I'm Listening</button>
+    </div>
+
+    <div id="page3" class="page">
+        <p>We've had quite a journey, haven't we? We've been friends for more than 2 years now, standing there for each other. Thank you for always being there for me.</p>
+        <p>Even after not talking for months, we always stayed the same. You've always been this <span class="highlight">jhalli chick</span> 😂😏😏, and I always want you to stay that way—but with a twist, of course.</p>
+        <button onclick="nextPage('page4')">Next</button>
+    </div>
+
+    <div id="page4" class="page">
+        <p>When I had my breakup, the way you were there for me and kept checking up on me touched my heart. I started developing feelings for you—just a little, but yes, there's something.</p>
+        <p>You're a <span class="highlight">10/10 my g</span>. You're pretty, you're hot, you're sweet, you're kind, you're caring. Mera bass chalta toh seedha shaadi ke liye poochta cuz you're <span class="highlight">gharelu fatakdiii</span> 😌🤪😭.</p>
+        <button onclick="nextPage('page5')">Next</button>
+    </div>
+
+    <div id="page5" class="page">
+        <h1>So, Bhoomzzzzz...</h1>
+        <button onclick="nextPage('final')">One Last Thing</button>
+    </div>
+
+    <div id="final" class="page">
+        <h1>So BKL, WILL YOU BE MY BKL?</h1>
+        <p>For the rest of our life? <br>And do all the crazy stuff with me?Survive the good and the bad times with me? grow and get rich together?</p>
+        <div style="margin-top: 30px;">
+            <button id="yesBtn" onclick="alert('Yay! I am the happiest person alive! ❤️ Best. Decision. Ever.')">Yes!</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function nextPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            // Calculate random positions, staying away from edges
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
+            
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+    </script>
+</body>
+</html>
